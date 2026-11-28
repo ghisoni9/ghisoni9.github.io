@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nicola Principi — Astrophysics</title>
+  <meta name="description" content="Nicola Principi — astrophysicist at the National Centre for Nuclear Research (NCBJ), Warsaw. Research, publications, talks, outreach.">
+  <meta property="og:title" content="Nicola Principi — Astrophysics">
+  <meta property="og:description" content="Research, publications, talks and outreach.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- Animated starfield behind everything -->
+  <canvas id="sky" aria-hidden="true"></canvas>
+
+  <!-- ===== NAVIGATION ===== -->
+  <header class="nav">
+    <a href="#top" class="nav__logo" aria-label="Home">N<span>·</span>P</a>
+    <nav>
+      <button class="nav__burger" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+      <ul class="nav__links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Papers</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a href="#outreach">Outreach</a></li>
+        <li><a href="#beyond">Beyond</a></li>
+        <li><button id="theme-toggle" class="nav__theme" aria-label="Toggle light/dark theme">☾</button></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="top">
+
+    <!-- ===== HERO ===== -->
+    <section class="hero">
+      <p class="mono hero__coords" id="coords">RA 00h 00m 00s · Dec +00° 00′ 00″</p>
+      <h1 class="hero__name">Nicola<br><em>Principi</em></h1>
+      <p class="hero__tag">Astrophysicist at the <a href="https://www.ncbj.gov.pl/en" target="_blank" rel="noopener">National Centre for Nuclear Research</a>, Warsaw.<br>
+        <!-- EDIT: one line on what you study -->
+        I study how the Universe works — one photon at a time.</p>
+      <div class="hero__cta">
+        <a class="btn" href="#research">Explore my research</a>
+        <a class="btn btn--ghost" href="assets/files/cv.pdf" target="_blank">Download CV ↓</a>
+      </div>
+      <a href="#about" class="hero__scroll mono" aria-label="Scroll down">scroll ↓</a>
+    </section>
+
+    <!-- ===== ABOUT ===== -->
+    <section id="about" class="section reveal">
+      <h2 class="section__title"><span class="mono">01</span> About</h2>
+      <div class="about">
+        <div class="about__photo">
+          <!-- EDIT: replace assets/img/portrait.svg with your photo (e.g. portrait.jpg) -->
+          <img src="assets/img/portrait.svg" alt="Portrait of Nicola Principi" width="320" height="320">
+          <div class="about__orbit" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="about__text">
+          <!-- EDIT: your bio. 2–3 short paragraphs works best. -->
+          <p class="lead">Hi! I'm Nicola, a researcher in the Astrophysics Division of NCBJ in Warsaw, Poland.</p>
+          <p>Write a couple of sentences here about your background: where you studied, what got you into astrophysics, and the big questions that drive your work.</p>
+          <p>Add a second paragraph on your current position, collaborations you're part of, and what you're working on right now.</p>
+          <ul class="facts mono">
+            <li><span>Based in</span> Warsaw, PL</li>
+            <li><span>Institute</span> NCBJ · Astrophysics Division</li>
+            <li><span>Languages</span> Italian · English · Polish</li>  <!-- EDIT -->
+          </ul>
+          <div class="links">
+            <a href="mailto:you@example.com" class="chip">Email</a>                      <!-- EDIT -->
+            <a href="https://orcid.org/" target="_blank" rel="noopener" class="chip">ORCID</a>  <!-- EDIT -->
+            <a href="https://ui.adsabs.harvard.edu/" target="_blank" rel="noopener" class="chip">ADS</a> <!-- EDIT -->
+            <a href="https://github.com/ghisoni9" target="_blank" rel="noopener" class="chip">GitHub</a>
+            <a href="https://arxiv.org/" target="_blank" rel="noopener" class="chip">arXiv</a>  <!-- EDIT -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== RESEARCH ===== -->
+    <section id="research" class="section reveal">
+      <h2 class="section__title"><span class="mono">02</span> Research</h2>
+      <p class="section__intro">A short paragraph summarising your research programme — the one sentence you'd say to a colleague from another field.</p>
+      <div class="cards">
+        <!-- EDIT: one <article> per research line. Swap the emoji for an image if you like: <img src="assets/img/xyz.jpg" alt=""> -->
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">✦</div>
+          <h3>Research line one</h3>
+          <p>What question are you asking, what data or method do you use, and why does it matter?</p>
+          <p class="card__tags mono">#observations #surveys</p>
+        </article>
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">◎</div>
+          <h3>Research line two</h3>
+          <p>Describe a second theme. Link to a key paper or a figure to make it concrete.</p>
+          <p class="card__tags mono">#theory #simulations</p>
+        </article>
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">⌬</div>
+          <h3>Tools &amp; methods</h3>
+          <p>Codes, pipelines or instruments you've built or work with — great place to link your GitHub repos.</p>
+          <p class="card__tags mono">#python #machine-learning</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== PUBLICATIONS ===== -->
+    <section id="publications" class="section reveal">
+      <h2 class="section__title"><span class="mono">03</span> Publications</h2>
+      <p class="section__intro">Selected papers below. Full list on <a href="https://ui.adsabs.harvard.edu/" target="_blank" rel="noopener">NASA ADS</a>.
+        <span class="muted" id="orcid-status"></span></p>
+
+      <div class="pubs__filter mono" role="tablist">
+        <button class="is-active" data-filter="all">all</button>
+        <button data-filter="first">first author</button>
+        <button data-filter="other">co-author</button>
+      </div>
+
+      <!-- EDIT: one <li> per paper. data-type="first" or "other" drives the filter.
+           Tip: set ORCID_ID in assets/js/main.js to load the list automatically from ORCID instead. -->
+      <ol class="pubs" id="pubs">
+        <li data-type="first">
+          <span class="pubs__year mono">2026</span>
+          <div>
+            <a class="pubs__title" href="#">Title of your most recent first-author paper</a>
+            <p class="pubs__authors"><strong>Principi, N.</strong>, Coauthor, A., Coauthor, B.</p>
+            <p class="pubs__venue mono">MNRAS · arXiv:0000.00000</p>
+          </div>
+        </li>
+        <li data-type="other">
+          <span class="pubs__year mono">2025</span>
+          <div>
+            <a class="pubs__title" href="#">Title of a collaboration paper</a>
+            <p class="pubs__authors">Lead, C., <strong>Principi, N.</strong>, et al.</p>
+            <p class="pubs__venue mono">A&amp;A · arXiv:0000.00000</p>
+          </div>
+        </li>
+        <li data-type="first">
+          <span class="pubs__year mono">2024</span>
+          <div>
+            <a class="pubs__title" href="#">Another first-author paper</a>
+            <p class="pubs__authors"><strong>Principi, N.</strong>, Coauthor, D.</p>
+            <p class="pubs__venue mono">ApJ · arXiv:0000.00000</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ===== CV / TALKS / TEACHING ===== -->
+    <section id="cv" class="section reveal">
+      <h2 class="section__title"><span class="mono">04</span> CV, Talks &amp; Teaching</h2>
+
+      <div class="cv">
+        <div>
+          <h3 class="sub mono">// trajectory</h3>
+          <!-- EDIT: most recent first -->
+          <ol class="timeline">
+            <li><span class="mono">2024 — now</span><strong>Researcher</strong>NCBJ Astrophysics Division, Warsaw</li>
+            <li><span class="mono">20XX — 2024</span><strong>PhD in Physics / Astrophysics</strong>University name, City</li>
+            <li><span class="mono">20XX — 20XX</span><strong>MSc in Physics</strong>University name, City</li>
+            <li><span class="mono">20XX — 20XX</span><strong>BSc in Physics</strong>University name, City</li>
+          </ol>
+          <a class="btn btn--ghost btn--small" href="assets/files/cv.pdf" target="_blank">Full CV (PDF) ↓</a>
+        </div>
+
+        <div>
+          <h3 class="sub mono">// talks</h3>
+          <!-- EDIT -->
+          <ul class="list">
+            <li><span class="mono">Oct 2026</span> Invited talk title — Conference / Seminar, City</li>
+            <li><span class="mono">Jun 2026</span> Contributed talk title — EAS Annual Meeting, City</li>
+            <li><span class="mono">Mar 2026</span> Poster title — Workshop name, City</li>
+          </ul>
+
+          <h3 class="sub mono">// teaching &amp; supervision</h3>
+          <!-- EDIT -->
+          <ul class="list">
+            <li><span class="mono">2025/26</span> Course or tutorial name — University</li>
+            <li><span class="mono">2025</span> Co-supervision of MSc student — thesis topic</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== OUTREACH ===== -->
+    <section id="outreach" class="section reveal">
+      <h2 class="section__title"><span class="mono">05</span> Outreach</h2>
+      <p class="section__intro">Sharing the sky with everyone. Public talks, school visits, science festivals, articles.</p>
+      <div class="cards cards--wide">
+        <!-- EDIT -->
+        <article class="card card--row">
+          <span class="mono card__date">2026</span>
+          <div><h3>Night of Scientists / Science Picnic</h3><p>What you did, who you reached, a link or photo.</p></div>
+        </article>
+        <article class="card card--row">
+          <span class="mono card__date">2025</span>
+          <div><h3>School visit or public lecture</h3><p>One or two lines about the event.</p></div>
+        </article>
+        <article class="card card--row">
+          <span class="mono card__date">2025</span>
+          <div><h3>Popular science article / podcast</h3><p>Where it appeared, with a link.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== HOBBIES / BEYOND ===== -->
+    <section id="beyond" class="section reveal">
+      <h2 class="section__title"><span class="mono">06</span> Beyond the telescope</h2>
+      <p class="section__intro">What I do when I'm not doing science.</p>
+      <div class="hobbies">
+        <!-- EDIT: replace emoji + text with your hobbies; you can use photos instead (<img>) -->
+        <div class="hobby"><span>📷</span><h3>Photography</h3><p>Astrophotography, street, landscapes…</p></div>
+        <div class="hobby"><span>🥾</span><h3>Hiking</h3><p>Favourite trails and mountains.</p></div>
+        <div class="hobby"><span>🎸</span><h3>Music</h3><p>What you play or listen to.</p></div>
+        <div class="hobby"><span>🍝</span><h3>Cooking</h3><p>Signature dish goes here.</p></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== FOOTER / CONTACT ===== -->
+  <footer class="footer reveal">
+    <h2>Let's talk <em>science</em>.</h2>
+    <p>Collaborations, students, outreach events — drop me a line.</p>
+    <a class="btn" href="mailto:you@example.com">you@example.com</a> <!-- EDIT -->
+    <p class="mono footer__small">National Centre for Nuclear Research · ul. Pasteura 7, 02-093 Warsaw · © <span id="year"></span> Nicola Principi</p>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

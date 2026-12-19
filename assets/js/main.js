@@ -17,6 +17,7 @@ const root = document.documentElement;
 const THEMES = ["space", "music", "milan"];
 const OLD_THEMES = { dark: "space", light: "music" }; // choices saved by the old day/night toggle
 const themeBtns = [...document.querySelectorAll("[data-theme-choice]")];
+let onThemeChange = () => {};   // set by the music button below
 function setTheme(t, save = true) {
   t = OLD_THEMES[t] || t;
   if (!THEMES.includes(t)) t = "space";
@@ -24,11 +25,52 @@ function setTheme(t, save = true) {
   if (t === "milan") document.querySelectorAll(".milan-photos img[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
   themeBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === t)));
   if (save) try { localStorage.setItem("theme", t); } catch (e) {}
+  onThemeChange(t);
 }
 let savedTheme = null;
 try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
 setTheme(savedTheme || "space", false);
 themeBtns.forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themeChoice)));
+
+/* ---------- Music button: one track per theme ----------
+   Put a track's path here to show the button in that theme; leave "" to hide it. */
+const TRACKS = {
+  space: { src: "", name: "Space track" },
+  music: { src: "", name: "Music track" },
+  milan: { src: "assets/audio/milan.mp3", name: "La Curva Sud" },
+};
+(function music() {
+  const btn = document.getElementById("audio-btn");
+  if (!btn) return;
+  const player = new Audio();
+  player.loop = true; player.preload = "none"; player.volume = 0.6;
+  let want = false;   // did the visitor ask for music?
+  const track = () => TRACKS[root.dataset.theme] || {};
+  function ui() {
+    const playing = !player.paused;
+    const name = track().name || "music";
+    btn.hidden = !track().src;
+    btn.classList.toggle("is-playing", playing);
+    btn.setAttribute("aria-pressed", String(playing));
+    btn.setAttribute("aria-label", (playing ? "Pause " : "Play ") + name);
+    btn.title = (playing ? "Pause " : "Play ") + name;
+  }
+  function play() {
+    const t = track();
+    if (!t.src) { player.pause(); return ui(); }
+    if (!player.src.endsWith(t.src)) player.src = t.src;
+    player.play().catch(() => { want = false; ui(); });
+  }
+  btn.addEventListener("click", () => {
+    want = player.paused;
+    want ? play() : player.pause();
+  });
+  player.addEventListener("play", ui);
+  player.addEventListener("pause", ui);
+  // Switching theme while music plays switches to that theme's track.
+  onThemeChange = () => { if (want) play(); else ui(); };
+  ui();
+})();
 
 /* ---------- Animated background: stars, music, or rossoneri stripes ---------- */
 (function sky() {

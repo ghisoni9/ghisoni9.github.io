@@ -304,6 +304,26 @@ body { position: relative; }
   .hobby__pop { padding: 16px 18px; }
 }
 
+/* ---------- Music button (bottom right) ---------- */
+.audio-btn {
+  position: fixed; right: clamp(16px, 3vw, 28px); bottom: clamp(16px, 3vw, 28px); z-index: 60;
+  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid var(--border); color: var(--accent);
+  background: color-mix(in srgb, var(--bg-soft) 85%, transparent); backdrop-filter: blur(8px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .3); transition: transform .2s, box-shadow .3s, border-color .3s;
+}
+.audio-btn[hidden] { display: none; }
+.audio-btn:hover, .audio-btn:focus-visible { transform: scale(1.06); border-color: var(--accent); box-shadow: 0 0 24px 2px var(--glow); outline: none; }
+.audio-btn__icon { font-size: 1.05rem; margin-left: 3px; }
+.audio-btn__bars { display: none; gap: 3px; align-items: flex-end; height: 18px; }
+.audio-btn__bars i { width: 3px; height: 10px; background: currentColor; border-radius: 2px; animation: eq 1s ease-in-out infinite; }
+.audio-btn__bars i:nth-child(2) { animation-delay: -.3s; }
+.audio-btn__bars i:nth-child(3) { animation-delay: -.6s; }
+.audio-btn__bars i:nth-child(4) { animation-delay: -.15s; }
+.audio-btn.is-playing .audio-btn__icon { display: none; }
+.audio-btn.is-playing .audio-btn__bars { display: flex; }
+@keyframes eq { 0%, 100% { height: 4px; } 50% { height: 18px; } }
+
 /* ---------- Footer ---------- */
 .footer { text-align: center; padding: 140px 20px 50px; border-top: 1px solid var(--border); margin-top: 40px; }
 .footer h2 { font: 300 clamp(2.4rem, 7vw, 5rem)/1.05 var(--serif); margin-bottom: 18px; }

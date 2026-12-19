@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/style.css?v=2">
 </head>
 <body>
 
@@ -30,7 +30,7 @@
         <li><a href="#publications">Papers</a></li>
         <li><a href="#cv">CV &amp; Talks</a></li>
         <li><a href="#outreach">Outreach</a></li>
-        <li><a href="#beyond">Music &amp; more</a></li>
+        <li><a href="#beyond">More…</a></li>
         <li><button id="theme-toggle" class="nav__theme" aria-label="Toggle light/dark theme">☾</button></li>
       </ul>
     </nav>
@@ -218,15 +218,26 @@
       </div>
     </section>
 
-    <!-- ===== MUSIC & MORE ===== -->
+    <!-- ===== MORE ===== -->
     <section id="beyond" class="section reveal">
-      <h2 class="section__title"><span class="mono">06</span> Music &amp; more</h2>
-      <p class="section__intro">The stage taught me teamwork, leading and following, and staying calm under pressure, which turn out to be useful in science too.</p>
+      <h2 class="section__title"><span class="mono">06</span> More…</h2>
       <div class="hobbies">
-        <div class="hobby"><span>🎻</span><h3>Violin</h3><p>Music since age 5, violin since 10, performing since 2014 with youth orchestras, quartets and duos, and as a soloist. I also play viola, piano and guitar, and sing in choirs.</p></div>
-        <div class="hobby"><span>☘️</span><h3>Jonfen Band</h3><p>Fiddle in an Irish &amp; folk band since 2019, playing public and private events.</p></div>
-        <div class="hobby"><span>🌍</span><h3>Travel</h3><p>I'm hooked on cultural exchange and on exploring new and stimulating places.</p></div>
-        <div class="hobby"><span>🤿</span><h3>Diving</h3><p>PADI Open Water diver. I explore the deep sea as well as deep space.</p></div>
+        <div class="hobby">
+          <button class="hobby__icon" type="button" aria-label="Violin" aria-expanded="false" aria-controls="hobby-violin"><span aria-hidden="true">🎻</span></button>
+          <div class="hobby__pop" id="hobby-violin"><h3>Violin</h3><p>Music since age 5, violin since 10, performing since 2014 with youth orchestras, quartets and duos, and as a soloist. I also play viola, piano and guitar, and sing in choirs.</p></div>
+        </div>
+        <div class="hobby">
+          <button class="hobby__icon" type="button" aria-label="Jonfen Band" aria-expanded="false" aria-controls="hobby-jonfen"><span aria-hidden="true">☘️</span></button>
+          <div class="hobby__pop" id="hobby-jonfen"><h3>Jonfen Band</h3><p>Fiddle in an Irish &amp; folk band since 2019, playing public and private events.</p></div>
+        </div>
+        <div class="hobby">
+          <button class="hobby__icon" type="button" aria-label="Travel" aria-expanded="false" aria-controls="hobby-travel"><span aria-hidden="true">🌍</span></button>
+          <div class="hobby__pop" id="hobby-travel"><h3>Travel</h3><p>I'm hooked on cultural exchange and on exploring new and stimulating places.</p></div>
+        </div>
+        <div class="hobby">
+          <button class="hobby__icon" type="button" aria-label="Diving" aria-expanded="false" aria-controls="hobby-diving"><span aria-hidden="true">🤿</span></button>
+          <div class="hobby__pop" id="hobby-diving"><h3>Diving</h3><p>PADI Open Water diver. I explore the deep sea as well as deep space.</p></div>
+        </div>
       </div>
     </section>
 
@@ -240,6 +251,6 @@
     <p class="mono footer__small">Astrophysics Division · National Centre for Nuclear Research · ul. Pasteura 7, 02-093 Warsaw · © <span id="year"></span> Nicola Principi Cavaterra</p>
   </footer>
 
-  <script src="assets/js/main.js"></script>
+  <script src="assets/js/main.js?v=2"></script>
 </body>
 </html>

@@ -183,5 +183,27 @@ async function loadOrcid() {
 }
 loadOrcid();
 
+/* ---------- "More" icons: show description on hover or click ---------- */
+(function hobbies() {
+  const items = [...document.querySelectorAll(".hobby")];
+  const close = keep => items.forEach(h => {
+    if (h === keep) return;
+    h.classList.remove("is-open");
+    h.querySelector(".hobby__icon").setAttribute("aria-expanded", "false");
+  });
+  items.forEach(h => {
+    const btn = h.querySelector(".hobby__icon");
+    btn.addEventListener("click", () => {
+      const open = !h.classList.contains("is-open");
+      close();
+      h.classList.toggle("is-open", open);
+      btn.setAttribute("aria-expanded", String(open));
+    });
+    h.addEventListener("mouseenter", () => close(h));
+  });
+  document.addEventListener("click", e => { if (!e.target.closest(".hobby")) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+})();
+
 /* ---------- Footer year ---------- */
 document.getElementById("year").textContent = new Date().getFullYear();

@@ -233,6 +233,11 @@ img { max-width: 100%; display: block; }
 .hobby:nth-child(2) .hobby__icon { animation-duration: 7s; animation-delay: -2s; }
 .hobby:nth-child(3) .hobby__icon { animation-duration: 6.5s; animation-delay: -4s; }
 .hobby:nth-child(4) .hobby__icon { animation-duration: 7.5s; animation-delay: -1s; }
+.hobby:nth-child(5) .hobby__icon { animation-duration: 6.8s; animation-delay: -3s; }
+.hobby:nth-child(6) .hobby__icon { animation-duration: 7.2s; animation-delay: -5s; }
+.hobby__icon img { width: 60%; height: 60%; object-fit: contain; }
+.hobby__icon--mono img { filter: invert(1); }
+[data-theme="light"] .hobby__icon--mono img { filter: none; }
 .hobby.is-open .hobby__icon, .hobby__icon:focus-visible { border-color: var(--accent); box-shadow: 0 0 24px 2px var(--glow); outline: none; }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 .hobby__pop {
@@ -250,13 +255,22 @@ img { max-width: 100%; display: block; }
   .hobby__icon:hover { border-color: var(--accent); box-shadow: 0 0 24px 2px var(--glow); }
   .hobby:hover .hobby__pop { opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0); }
 }
+@media (min-width: 561px) {
+  .hobby:first-child .hobby__pop { left: 0; transform: translate(0, 8px); }
+  .hobby:last-child .hobby__pop { left: auto; right: 0; transform: translate(0, 8px); }
+  .hobby:first-child.is-open .hobby__pop, .hobby:first-child:has(.hobby__icon:focus-visible) .hobby__pop,
+  .hobby:last-child.is-open .hobby__pop, .hobby:last-child:has(.hobby__icon:focus-visible) .hobby__pop { transform: none; }
+}
+@media (min-width: 561px) and (hover: hover) {
+  .hobby:first-child:hover .hobby__pop, .hobby:last-child:hover .hobby__pop { transform: none; }
+}
 .hobby__pop h3 { font: 600 1.1rem var(--serif); }
 .hobby__pop p { color: var(--muted); font-size: .9rem; }
 @media (max-width: 560px) {
-  .hobbies { gap: 16px; }
+  .hobbies { gap: 16px; padding-bottom: 170px; }
   .hobby { position: static; }
   .hobby__icon { width: 68px; height: 68px; font-size: 1.9rem; }
-  .hobby__pop { left: 0; right: 0; width: auto; top: 110px; transform: translateY(8px); }
+  .hobby__pop { left: 0; right: 0; width: auto; top: calc(100% - 150px); transform: translateY(8px); }
   .hobby.is-open .hobby__pop, .hobby:has(.hobby__icon:focus-visible) .hobby__pop { transform: none; }
 }
 

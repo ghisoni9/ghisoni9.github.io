@@ -35,7 +35,7 @@ themeBtns.forEach(b => b.addEventListener("click", () => setTheme(b.dataset.them
 /* ---------- Music button: one track per theme ----------
    Put a track's path here to show the button in that theme; leave "" to hide it. */
 const TRACKS = {
-  space: { src: "", name: "Space track" },
+  space: { src: "assets/audio/space.mp3", name: "Star Wars, Throne Room & Finale" },
   music: { src: "assets/audio/music.mp3", name: "Tchaikovsky, Violin Concerto" },
   milan: { src: "assets/audio/milan.mp3", name: "La Curva Sud" },
 };

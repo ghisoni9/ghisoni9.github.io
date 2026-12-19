@@ -199,20 +199,6 @@ const TRACKS = {
   requestAnimationFrame(frame);
 })();
 
-/* ---------- Hero "telescope coordinates" follow the mouse ---------- */
-(function coords() {
-  const el = document.getElementById("coords");
-  if (!el) return;
-  const pad = n => String(Math.floor(n)).padStart(2, "0");
-  addEventListener("mousemove", e => {
-    const ra = (e.clientX / innerWidth) * 24;               // hours
-    const dec = 90 - (e.clientY / innerHeight) * 180;       // degrees
-    const raM = (ra % 1) * 60, raS = (raM % 1) * 60;
-    const d = Math.abs(dec), dM = (d % 1) * 60, dS = (dM % 1) * 60;
-    el.textContent = `RA ${pad(ra)}h ${pad(raM)}m ${pad(raS)}s · Dec ${dec >= 0 ? "+" : "−"}${pad(d)}° ${pad(dM)}′ ${pad(dS)}″`;
-  });
-})();
-
 /* ---------- Nav: scrolled state, active link, mobile menu ---------- */
 const nav = document.querySelector(".nav");
 const burger = document.querySelector(".nav__burger");

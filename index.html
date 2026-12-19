@@ -12,12 +12,22 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=7">
+  <link rel="stylesheet" href="assets/css/style.css?v=8">
 </head>
 <body>
 
   <!-- Animated starfield behind everything -->
   <canvas id="sky" aria-hidden="true"></canvas>
+  <!-- AC Milan theme: faded photos scattered behind the page (loaded only in that theme) -->
+  <div class="milan-photos" aria-hidden="true">
+    <img class="l" data-src="assets/img/milan/maldini-cup.jpg" alt="" style="--t:4%;--x:3%;--r:-4deg">
+    <img class="r" data-src="assets/img/milan/sheva-ballon-dor.jpg" alt="" style="--t:17%;--x:4%;--r:3deg">
+    <img class="l" data-src="assets/img/milan/kaka.jpg" alt="" style="--t:30%;--x:6%;--r:3deg">
+    <img class="r" data-src="assets/img/milan/ancelotti.jpg" alt="" style="--t:44%;--x:3%;--r:-3deg">
+    <img class="l" data-src="assets/img/milan/van-basten.jpg" alt="" style="--t:57%;--x:2%;--r:-2deg">
+    <img class="r" data-src="assets/img/milan/inzaghi.jpg" alt="" style="--t:70%;--x:6%;--r:4deg">
+    <img class="l" data-src="assets/img/milan/estupinan.jpg" alt="" style="--t:83%;--x:5%;--r:-3deg">
+  </div>
 
   <!-- ===== NAVIGATION ===== -->
   <header class="nav">
@@ -271,6 +281,6 @@
     <p class="mono footer__small">Astrophysics Division · National Centre for Nuclear Research · ul. Pasteura 7, 02-093 Warsaw · © <span id="year"></span> Nicola Principi Cavaterra</p>
   </footer>
 
-  <script src="assets/js/main.js?v=5"></script>
+  <script src="assets/js/main.js?v=6"></script>
 </body>
 </html>

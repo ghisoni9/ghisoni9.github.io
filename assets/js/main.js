@@ -201,6 +201,16 @@ loadOrcid();
     });
     h.addEventListener("mouseenter", () => close(h));
   });
+  // Reserve room under the icons for the tallest description box.
+  const wrap = document.querySelector(".hobbies");
+  const fit = () => {
+    if (!wrap) return;
+    const h = Math.max(0, ...items.map(i => i.querySelector(".hobby__pop").offsetHeight));
+    wrap.style.setProperty("--pop-h", h + "px");
+  };
+  fit();
+  addEventListener("resize", fit);
+  if (document.fonts) document.fonts.ready.then(fit);
   document.addEventListener("click", e => { if (!e.target.closest(".hobby")) close(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
 })();

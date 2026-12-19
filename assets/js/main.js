@@ -126,11 +126,11 @@ themeBtns.forEach(b => b.addEventListener("click", () => setTheme(b.dataset.them
     // wide vertical red stripes, like the jersey
     const band = Math.max(60, innerWidth / 12) * dpr;
     const off = wrap(-mx * 25 * dpr, band * 2);
-    ctx.fillStyle = "rgba(227,16,28,0.075)";
+    ctx.fillStyle = "rgba(227,16,28,0.15)";
     for (let x = off - band * 2; x < w + band; x += band * 2) ctx.fillRect(x, 0, band, h);
     // dark fade at the bottom so the text stays easy to read
     const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, "rgba(10,10,10,0)"); g.addColorStop(1, "rgba(10,10,10,0.6)");
+    g.addColorStop(0, "rgba(10,10,10,0)"); g.addColorStop(1, "rgba(10,10,10,0.55)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
     // white flashes, like camera flashes in the stands
     for (let i = 0; i < stars.length; i += 4) {

@@ -220,13 +220,13 @@ img { max-width: 100%; display: block; }
 /* ---------- Hobbies ---------- */
 .hobbies {
   position: relative; display: flex; flex-wrap: wrap; justify-content: center;
-  gap: clamp(16px, 3.5vw, 44px); padding: 20px 0 190px;
+  gap: clamp(14px, 3vw, 40px); padding: 20px 0 190px;
 }
 .hobby { position: relative; }
 .hobby__icon {
-  width: 92px; height: 92px; border-radius: 50%; display: grid; place-items: center;
+  width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center;
   border: 1px solid var(--border); background: var(--card); color: inherit;
-  font-size: 2.4rem; line-height: 1; cursor: pointer;
+  font-size: 2.2rem; line-height: 1; cursor: pointer;
   animation: float 6s ease-in-out infinite;
   transition: border-color .3s, box-shadow .3s;
 }
@@ -236,6 +236,7 @@ img { max-width: 100%; display: block; }
 .hobby:nth-child(5) .hobby__icon { animation-duration: 6.8s; animation-delay: -3s; }
 .hobby:nth-child(6) .hobby__icon { animation-duration: 7.2s; animation-delay: -5s; }
 .hobby:nth-child(7) .hobby__icon { animation-duration: 6.3s; animation-delay: -2.5s; }
+.hobby:nth-child(8) .hobby__icon { animation-duration: 7.4s; animation-delay: -3.5s; }
 .hobby__icon img { width: 60%; height: 60%; object-fit: contain; }
 .hobby__icon--mono img { filter: invert(1); }
 [data-theme="light"] .hobby__icon--mono img { filter: none; }

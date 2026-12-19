@@ -3,7 +3,9 @@
    Change the look by editing the variables below.
    ========================================================= */
 
-:root {
+:root,
+[data-theme="space"] {
+  /* Space: deep night sky (default) */
   --bg: #07080f;
   --bg-soft: #0e1120;
   --card: rgba(255, 255, 255, 0.035);
@@ -13,6 +15,7 @@
   --accent: #ffb454;        /* warm star colour */
   --accent-2: #7aa2ff;      /* cool nebula colour */
   --glow: rgba(255, 180, 84, 0.35);
+  --on-accent: #111;        /* text on accent-coloured buttons */
 
   --serif: "Fraunces", Georgia, serif;
   --sans: "Inter", system-ui, sans-serif;
@@ -22,16 +25,32 @@
   --radius: 18px;
 }
 
-[data-theme="light"] {
-  --bg: #f6f3ec;
-  --bg-soft: #ece7dc;
-  --card: rgba(0, 0, 0, 0.03);
-  --border: rgba(0, 0, 0, 0.1);
-  --text: #1b1c22;
-  --muted: #5d5f6b;
-  --accent: #c4561b;
-  --accent-2: #2948b8;
-  --glow: rgba(196, 86, 27, 0.2);
+[data-theme="music"] {
+  /* Music: sheet-music paper, ink and violin varnish */
+  --bg: #f4eee0;
+  --bg-soft: #ebe2cc;
+  --card: rgba(90, 50, 20, 0.04);
+  --border: rgba(60, 35, 20, 0.14);
+  --text: #231a14;
+  --muted: #6b5c4e;
+  --accent: #8e1f2c;        /* wine red */
+  --accent-2: #a8701f;      /* golden varnish */
+  --glow: rgba(142, 31, 44, 0.18);
+  --on-accent: #fff;
+}
+
+[data-theme="milan"] {
+  /* AC Milan: rossoneri */
+  --bg: #0a0a0a;
+  --bg-soft: #161414;
+  --card: rgba(255, 255, 255, 0.04);
+  --border: rgba(255, 255, 255, 0.11);
+  --text: #f4f1ef;
+  --muted: #aaa3a1;
+  --accent: #e3101c;        /* Milan red */
+  --accent-2: #f4f1ef;      /* white */
+  --glow: rgba(227, 16, 28, 0.35);
+  --on-accent: #fff;
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -73,10 +92,15 @@ img { max-width: 100%; display: block; }
 .nav__links a { color: var(--muted); font-size: .92rem; transition: color .2s; }
 .nav__links a:hover, .nav__links a.is-active { color: var(--text); text-decoration: none; }
 .nav__links a.is-active::before { content: "• "; color: var(--accent); }
-.nav__theme {
-  background: none; border: 1px solid var(--border); color: var(--text);
-  width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1rem;
+.nav__themes { display: flex; gap: 2px; padding: 3px; border: 1px solid var(--border); border-radius: 999px; }
+.theme-btn {
+  width: 30px; height: 30px; border-radius: 50%; border: 0; background: none; cursor: pointer;
+  display: grid; place-items: center; color: var(--muted); font: 1rem/1 var(--serif);
+  transition: background .25s, color .25s;
 }
+.theme-btn:hover { color: var(--text); }
+.theme-btn[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+.theme-btn img { width: 18px; height: 18px; }
 .nav__burger { display: none; background: none; border: 0; cursor: pointer; width: 30px; height: 22px; position: relative; }
 .nav__burger span { position: absolute; left: 0; right: 0; height: 2px; background: var(--text); transition: transform .3s, top .3s; }
 .nav__burger span:first-child { top: 5px; }
@@ -87,7 +111,7 @@ img { max-width: 100%; display: block; }
 /* ---------- Buttons & chips ---------- */
 .btn {
   display: inline-block; padding: 13px 26px; border-radius: 999px;
-  background: var(--accent); color: #111; font-weight: 600; font-size: .95rem;
+  background: var(--accent); color: var(--on-accent); font-weight: 600; font-size: .95rem;
   box-shadow: 0 0 0 0 var(--glow); transition: box-shadow .3s, transform .2s;
 }
 .btn:hover { text-decoration: none; box-shadow: 0 0 30px 4px var(--glow); transform: translateY(-2px); }
@@ -187,7 +211,7 @@ img { max-width: 100%; display: block; }
   background: none; border: 1px solid var(--border); color: var(--muted);
   padding: 6px 14px; border-radius: 999px; cursor: pointer; font: inherit;
 }
-.pubs__filter button.is-active { background: var(--accent); color: #111; border-color: var(--accent); }
+.pubs__filter button.is-active { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
 .pubs { list-style: none; }
 .pubs li {
   display: grid; grid-template-columns: 70px 1fr; gap: 20px;
@@ -239,7 +263,7 @@ img { max-width: 100%; display: block; }
 .hobby:nth-child(8) .hobby__icon { animation-duration: 7.4s; animation-delay: -3.5s; }
 .hobby__icon img { width: 60%; height: 60%; object-fit: contain; }
 .hobby__icon--mono img { filter: invert(1); }
-[data-theme="light"] .hobby__icon--mono img { filter: none; }
+[data-theme="music"] .hobby__icon--mono img { filter: none; }
 .hobby.is-open .hobby__icon, .hobby__icon:focus-visible { border-color: var(--accent); box-shadow: 0 0 24px 2px var(--glow); outline: none; }
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 /* Description: one box, centred under the whole row of icons.

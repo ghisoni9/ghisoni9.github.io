@@ -13,25 +13,29 @@ const ORCID_MAX = 15; // how many papers to show from ORCID
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const root = document.documentElement;
 
-/* ---------- Theme toggle (remembers choice) ---------- */
-const themeBtn = document.getElementById("theme-toggle");
-function setTheme(t) {
+/* ---------- Theme picker: Space, Music, AC Milan (remembers choice) ---------- */
+const THEMES = ["space", "music", "milan"];
+const OLD_THEMES = { dark: "space", light: "music" }; // choices saved by the old day/night toggle
+const themeBtns = [...document.querySelectorAll("[data-theme-choice]")];
+function setTheme(t, save = true) {
+  t = OLD_THEMES[t] || t;
+  if (!THEMES.includes(t)) t = "space";
   root.dataset.theme = t;
-  themeBtn.textContent = t === "dark" ? "☾" : "☀";
-  try { localStorage.setItem("theme", t); } catch (e) {}
+  themeBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === t)));
+  if (save) try { localStorage.setItem("theme", t); } catch (e) {}
 }
-try {
-  const saved = localStorage.getItem("theme");
-  if (saved) setTheme(saved);
-} catch (e) {}
-themeBtn.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark"));
+let savedTheme = null;
+try { savedTheme = localStorage.getItem("theme"); } catch (e) {}
+setTheme(savedTheme || "space", false);
+themeBtns.forEach(b => b.addEventListener("click", () => setTheme(b.dataset.themeChoice)));
 
-/* ---------- Starfield ---------- */
+/* ---------- Animated background: stars, music, or rossoneri stripes ---------- */
 (function sky() {
   const c = document.getElementById("sky");
   const ctx = c.getContext("2d");
-  let w, h, dpr, stars = [], shooters = [];
+  let w, h, dpr, stars = [], notes = [], shooters = [];
   let mx = 0, my = 0, tx = 0, ty = 0, scrollY = 0;
+  const GLYPHS = ["♪", "♫", "♩", "♬"];
 
   function resize() {
     dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -45,30 +49,35 @@ themeBtn.addEventListener("click", () => setTheme(root.dataset.theme === "dark" 
       p: Math.random() * Math.PI * 2,             // twinkle phase
       hue: Math.random() < 0.15 ? 30 : Math.random() < 0.3 ? 220 : 0,
     }));
+    const m = Math.round((innerWidth * innerHeight) / 40000);
+    notes = Array.from({ length: m }, () => ({
+      x: Math.random() * w,
+      y: Math.random() * h,
+      z: Math.random() * 0.7 + 0.3,
+      p: Math.random() * Math.PI * 2,
+      g: GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
+      rot: (Math.random() - 0.5) * 0.6,
+      sp: 0.15 + Math.random() * 0.3,
+    }));
   }
   resize();
   addEventListener("resize", resize);
   addEventListener("mousemove", e => { tx = (e.clientX / innerWidth - 0.5); ty = (e.clientY / innerHeight - 0.5); });
   addEventListener("scroll", () => { scrollY = window.scrollY; }, { passive: true });
 
-  function frame(t) {
-    mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
-    ctx.clearRect(0, 0, w, h);
-    const light = root.dataset.theme === "light";
+  const wrap = (v, m) => ((v % m) + m) % m;
+
+  function drawSpace(t) {
     for (const s of stars) {
       const tw = reduceMotion ? 1 : 0.6 + 0.4 * Math.sin(t * 0.0015 * s.z + s.p);
-      let x = s.x - mx * 40 * s.z * dpr;
-      let y = (s.y - my * 40 * s.z * dpr - scrollY * 0.15 * s.z * dpr) % h;
-      if (y < 0) y += h;
-      const r = s.z * 1.4 * dpr;
-      const a = (light ? 0.35 : 0.9) * tw * s.z;
-      ctx.fillStyle = s.hue
-        ? `hsla(${s.hue}, 90%, ${light ? 40 : 75}%, ${a})`
-        : light ? `rgba(30,30,50,${a})` : `rgba(255,255,255,${a})`;
-      ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283); ctx.fill();
+      const x = s.x - mx * 40 * s.z * dpr;
+      const y = wrap(s.y - my * 40 * s.z * dpr - scrollY * 0.15 * s.z * dpr, h);
+      const a = 0.9 * tw * s.z;
+      ctx.fillStyle = s.hue ? `hsla(${s.hue}, 90%, 75%, ${a})` : `rgba(255,255,255,${a})`;
+      ctx.beginPath(); ctx.arc(x, y, s.z * 1.4 * dpr, 0, 6.283); ctx.fill();
     }
     // shooting stars
-    if (!reduceMotion && !light && Math.random() < 0.004) {
+    if (!reduceMotion && Math.random() < 0.004) {
       shooters.push({ x: Math.random() * w, y: Math.random() * h * 0.5, vx: (6 + Math.random() * 6) * dpr, vy: (2 + Math.random() * 3) * dpr, life: 1 });
     }
     shooters = shooters.filter(s => s.life > 0);
@@ -80,6 +89,68 @@ themeBtn.addEventListener("click", () => setTheme(root.dataset.theme === "dark" 
       ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(s.x - s.vx * 12, s.y - s.vy * 12); ctx.stroke();
       s.x += s.vx; s.y += s.vy; s.life -= 0.02;
     }
+  }
+
+  function drawMusic(t) {
+    const tt = reduceMotion ? 0 : t;
+    // faint, gently waving music staves (5 lines each)
+    const gap = 9 * dpr, span = h + 160 * dpr;
+    ctx.strokeStyle = "rgba(60,35,20,0.08)"; ctx.lineWidth = dpr;
+    for (let k = 0; k < 4; k++) {
+      const base = wrap(k * span / 4 - scrollY * 0.08 * dpr - my * 20 * dpr, span) - 80 * dpr;
+      for (let l = 0; l < 5; l++) {
+        ctx.beginPath();
+        for (let x = 0; x <= w + 20 * dpr; x += 20 * dpr) {
+          const y = base + l * gap + Math.sin(x * 0.003 / dpr + tt * 0.0004 + k) * 8 * dpr;
+          x ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+        }
+        ctx.stroke();
+      }
+    }
+    // floating notes drifting upwards
+    const span2 = h + 100 * dpr;
+    for (const n of notes) {
+      if (!reduceMotion) { n.y -= n.sp * dpr; if (n.y < -50 * dpr) { n.y += span2; n.x = Math.random() * w; } }
+      const x = n.x - mx * 30 * n.z * dpr + Math.sin(tt * 0.0006 + n.p) * 10 * dpr;
+      const y = wrap(n.y - my * 30 * n.z * dpr - scrollY * 0.12 * n.z * dpr, span2) - 50 * dpr;
+      ctx.save();
+      ctx.translate(x, y); ctx.rotate(n.rot + Math.sin(tt * 0.0008 + n.p) * 0.08);
+      ctx.font = `${(16 + 22 * n.z) * dpr}px Georgia, "Times New Roman", serif`;
+      ctx.fillStyle = n.z > 0.75 ? `rgba(142,31,44,${0.16 * n.z})` : `rgba(60,35,20,${0.18 * n.z})`;
+      ctx.fillText(n.g, 0, 0);
+      ctx.restore();
+    }
+  }
+
+  function drawMilan(t) {
+    // wide vertical red stripes, like the jersey
+    const band = Math.max(60, innerWidth / 12) * dpr;
+    const off = wrap(-mx * 25 * dpr, band * 2);
+    ctx.fillStyle = "rgba(227,16,28,0.075)";
+    for (let x = off - band * 2; x < w + band; x += band * 2) ctx.fillRect(x, 0, band, h);
+    // dark fade at the bottom so the text stays easy to read
+    const g = ctx.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "rgba(10,10,10,0)"); g.addColorStop(1, "rgba(10,10,10,0.6)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
+    // white flashes, like camera flashes in the stands
+    for (let i = 0; i < stars.length; i += 4) {
+      const s = stars[i];
+      const tw = reduceMotion ? 0.5 : Math.max(0, Math.sin(t * 0.002 * s.z + s.p)) ** 6;
+      if (tw < 0.02) continue;
+      const x = s.x - mx * 40 * s.z * dpr;
+      const y = wrap(s.y - my * 40 * s.z * dpr - scrollY * 0.15 * s.z * dpr, h);
+      ctx.fillStyle = `rgba(255,255,255,${0.85 * tw * s.z})`;
+      ctx.beginPath(); ctx.arc(x, y, s.z * 1.6 * dpr, 0, 6.283); ctx.fill();
+    }
+  }
+
+  function frame(t) {
+    mx += (tx - mx) * 0.04; my += (ty - my) * 0.04;
+    ctx.clearRect(0, 0, w, h);
+    const theme = root.dataset.theme;
+    if (theme === "music") drawMusic(t);
+    else if (theme === "milan") drawMilan(t);
+    else drawSpace(t);
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="space">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=6">
+  <link rel="stylesheet" href="assets/css/style.css?v=7">
 </head>
 <body>
 
@@ -31,7 +31,11 @@
         <li><a href="#cv">CV &amp; Talks</a></li>
         <li><a href="#outreach">Outreach</a></li>
         <li><a href="#beyond">More…</a></li>
-        <li><button id="theme-toggle" class="nav__theme" aria-label="Toggle light/dark theme">☾</button></li>
+        <li class="nav__themes" role="group" aria-label="Choose a theme">
+          <button class="theme-btn" type="button" data-theme-choice="space" aria-pressed="true" title="Space" aria-label="Space theme">✦</button>
+          <button class="theme-btn" type="button" data-theme-choice="music" aria-pressed="false" title="Music" aria-label="Music theme">♫</button>
+          <button class="theme-btn" type="button" data-theme-choice="milan" aria-pressed="false" title="AC Milan" aria-label="AC Milan theme"><img src="assets/img/icons/acmilan.svg" alt=""></button>
+        </li>
       </ul>
     </nav>
   </header>
@@ -228,7 +232,7 @@
         </div>
         <div class="hobby">
           <button class="hobby__icon" type="button" aria-label="Jonfen" aria-expanded="false" aria-controls="hobby-jonfen"><span aria-hidden="true">☘️</span></button>
-          <div class="hobby__pop" id="hobby-jonfen"><h3>Jonfen</h3><p>Since 2019 I am part of the Jonfen Irish &amp; Folk band. Now, it's the only remnant of my musician life.</p></div>
+          <div class="hobby__pop" id="hobby-jonfen"><h3>Jonfen</h3><p>Since 2019 I have been part of the Jonfen Irish &amp; Folk band. Now, it's the only remnant of my musician life.</p></div>
         </div>
         <div class="hobby">
           <button class="hobby__icon" type="button" aria-label="World" aria-expanded="false" aria-controls="hobby-world"><span aria-hidden="true">🌍</span></button>
@@ -267,6 +271,6 @@
     <p class="mono footer__small">Astrophysics Division · National Centre for Nuclear Research · ul. Pasteura 7, 02-093 Warsaw · © <span id="year"></span> Nicola Principi Cavaterra</p>
   </footer>
 
-  <script src="assets/js/main.js?v=3"></script>
+  <script src="assets/js/main.js?v=4"></script>
 </body>
 </html>

@@ -161,6 +161,8 @@ img { max-width: 100%; display: block; }
 /* ---------- Cards ---------- */
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
 .cards--wide { grid-template-columns: 1fr; gap: 14px; }
+.cards--pair { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 560px) { .cards--pair { grid-template-columns: 1fr; } }
 .card {
   background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
   padding: 30px; transition: transform .35s, border-color .35s, background .35s;

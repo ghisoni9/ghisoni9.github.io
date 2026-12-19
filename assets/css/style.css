@@ -20,6 +20,7 @@
   --serif: "Fraunces", Georgia, serif;
   --sans: "Inter", system-ui, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, monospace;
+  --name: "Bricolage Grotesque", var(--sans);   /* font of the big name at the top */
 
   --max: 1100px;
   --radius: 18px;
@@ -145,11 +146,11 @@ body { position: relative; }
 }
 .hero__coords { color: var(--accent); margin-bottom: 22px; opacity: .85; }
 .hero__name {
-  font: 300 clamp(3.4rem, 11vw, 9rem)/0.95 var(--serif);
+  font: 300 clamp(3.4rem, 11vw, 9rem)/0.95 var(--name);
   letter-spacing: -0.03em; margin-bottom: 30px;
 }
 .hero__name em {
-  font-style: italic;
+  font-style: normal; font-weight: 600;
   background: linear-gradient(100deg, var(--accent), var(--accent-2));
   -webkit-background-clip: text; background-clip: text; color: transparent;
   padding-right: .08em;

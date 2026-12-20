@@ -22,7 +22,8 @@ function setTheme(t, save = true) {
   t = OLD_THEMES[t] || t;
   if (!THEMES.includes(t)) t = "space";
   root.dataset.theme = t;
-  if (t === "milan") document.querySelectorAll(".milan-photos img[data-src]").forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
+  // Load a theme's background photos only when that theme is first picked.
+  document.querySelectorAll(`.theme-photos[data-for="${t}"] img[data-src]`).forEach(i => { i.src = i.dataset.src; i.removeAttribute("data-src"); });
   themeBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.themeChoice === t)));
   if (save) try { localStorage.setItem("theme", t); } catch (e) {}
   onThemeChange(t);

@@ -12,14 +12,19 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,600&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=11">
+  <link rel="stylesheet" href="assets/css/style.css?v=12">
 </head>
 <body>
 
   <!-- Animated starfield behind everything -->
   <canvas id="sky" aria-hidden="true"></canvas>
   <!-- AC Milan theme: faded photos scattered behind the page (loaded only in that theme) -->
-  <div class="milan-photos" aria-hidden="true">
+  <!-- Faded background photos: each set shows only in its own theme -->
+  <div class="theme-photos" data-for="music" aria-hidden="true">
+    <img class="r" data-src="assets/img/music/violin.jpg" alt="" style="--t:4%;--x:4%;--r:3deg">
+    <img class="l" data-src="assets/img/music/tchaikovsky-score.jpg" alt="" style="--t:21%;--x:3%;--r:-3deg">
+  </div>
+  <div class="theme-photos" data-for="milan" aria-hidden="true">
     <img class="r" data-src="assets/img/milan/maldini-cup.jpg" alt="" style="--t:4%;--x:4%;--r:4deg">
     <img class="l" data-src="assets/img/milan/galliani.jpg" alt="" style="--t:21%;--x:3%;--r:-3deg">
     <img class="r" data-src="assets/img/milan/sheva-ballon-dor.jpg" alt="" style="--t:27.5%;--x:4%;--r:3deg">
@@ -290,6 +295,6 @@
     <span class="audio-btn__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
   </button>
 
-  <script src="assets/js/main.js?v=11"></script>
+  <script src="assets/js/main.js?v=12"></script>
 </body>
 </html>

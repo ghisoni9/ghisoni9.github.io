@@ -1,4 +1,4 @@
-# ghisoni9.github.io
+# nicolaprincipicavaterra.github.io
 
 Personal website of Nicola Principi — plain HTML/CSS/JS, served by GitHub Pages. No build step.
 

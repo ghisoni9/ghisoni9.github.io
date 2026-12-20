@@ -163,7 +163,7 @@ body { position: relative; }
 /* ---------- Sections ---------- */
 .section { max-width: var(--max); margin: 0 auto; padding: 110px clamp(20px, 5vw, 40px); }
 .section__title {
-  font: 300 clamp(2.2rem, 5vw, 3.4rem)/1.1 var(--serif);
+  font: 300 clamp(2.2rem, 5vw, 3.4rem)/1.1 var(--name); letter-spacing: -0.02em;
   margin-bottom: 26px; display: flex; align-items: baseline; gap: 18px;
 }
 .section__title .mono { color: var(--accent); font-size: .9rem; }
@@ -326,8 +326,8 @@ body { position: relative; }
 
 /* ---------- Footer ---------- */
 .footer { text-align: center; padding: 140px 20px 50px; border-top: 1px solid var(--border); margin-top: 40px; }
-.footer h2 { font: 300 clamp(2.4rem, 7vw, 5rem)/1.05 var(--serif); margin-bottom: 18px; }
-.footer h2 em { color: var(--accent); }
+.footer h2 { font: 300 clamp(2.4rem, 7vw, 5rem)/1.05 var(--name); letter-spacing: -0.02em; margin-bottom: 18px; }
+.footer h2 em { color: var(--accent); font-style: normal; font-weight: 600; }
 .footer > p { color: var(--muted); margin-bottom: 30px; }
 .footer__small { margin-top: 90px; color: var(--muted); }
 

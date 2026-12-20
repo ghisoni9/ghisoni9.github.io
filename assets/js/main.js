@@ -271,7 +271,7 @@ async function loadOrcid() {
         <span class="pubs__year mono">${esc(w.year)}</span>
         <div>
           <a class="pubs__title" href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.title)}</a>
-          <p class="pubs__venue mono">${esc(w.venue)}${w.arxiv ? " · " + esc(w.arxiv) : ""}</p>
+          <p class="pubs__venue mono">${esc(w.venue)}${w.arxiv ? "; " + esc(w.arxiv) : ""}</p>
         </div>
       </li>`).join("")); // papers go above the theses
     if (filterBar) filterBar.style.display = "none";
